@@ -1,0 +1,78 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ENV Config Auditor</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="app.js" defer></script>
+</head>
+<body>
+    <main class="container">
+        <h1>Аудитор .env-конфигов</h1>
+        <p>Проверка конфигурации и генерация безопасного .env.example</p>
+
+        <section>
+            <h2>Исходный конфиг</h2>
+
+            <textarea id="envInput" rows="18"
+                placeholder="Введите содержимое .env файла..."></textarea>
+
+            <div class="buttons">
+                <button id="testBtn">Вставить тестовый .env</button>
+                <button id="checkBtn">Проверить конфиг</button>
+                <button id="generateBtn">Сформировать .env.example</button>
+            </div>
+        </section>
+
+        <section>
+            <h2>Статистика проверки</h2>
+
+            <div class="stats">
+                <div>Всего строк: <strong id="totalCount">0</strong></div>
+                <div>Валидных: <strong id="validCount">0</strong></div>
+                <div>С ошибками: <strong id="errorCount">0</strong></div>
+                <div>Синтаксических ошибок: <strong id="syntaxCount">0</strong></div>
+            </div>
+        </section>
+
+        <section>
+            <h2>Результаты проверки</h2>
+
+            <label for="filter">Фильтр:</label>
+            <select id="filter">
+                <option value="all">Все</option>
+                <option value="errors">Только ошибки</option>
+            </select>
+
+            <div class="table-wrapper">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>№ строки</th>
+                            <th>Ключ</th>
+                            <th>Значение</th>
+                            <th>Статус / Описание ошибки</th>
+                        </tr>
+                    </thead>
+                    <tbody id="resultsBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section>
+            <h2>Безопасный .env.example</h2>
+
+            <pre id="output">Здесь появится результат генерации...</pre>
+
+            <div class="buttons">
+                <button id="copyBtn">Копировать</button>
+                <button id="downloadBtn">Скачать .env.example</button>
+            </div>
+
+            <p id="message" aria-live="polite"></p>
+        </section>
+    </main>
+</body>
+</html>
